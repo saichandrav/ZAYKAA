@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 38 60% 98%;
+    --foreground: 20 18% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 18% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 18% 18%;
+
+    --primary: 24 95% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 37 73% 93%;
+    --secondary-foreground: 20 18% 22%;
+
+    --muted: 36 53% 95%;
+    --muted-foreground: 22 12% 42%;
+
+    --accent: 48 100% 67%;
+    --accent-foreground: 22 35% 16%;
+
+    --destructive: 0 55% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 45% 88%;
+    --input: 30 45% 88%;
+    --ring: 24 95% 56%;
+
+    --radius: 1rem;
+
+    --gold: 24 95% 56%;
+    --gold-light: 38 100% 74%;
+    --gold-dark: 18 78% 42%;
+    --rose-gold: 16 68% 69%;
+    --ivory: 42 68% 96%;
+    --pearl: 36 71% 94%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 24 12% 10%;
+    --foreground: 35 38% 94%;
+
+    --card: 24 12% 12%;
+    --card-foreground: 35 38% 94%;
+
+    --popover: 24 12% 12%;
+    --popover-foreground: 35 38% 94%;
+
+    --primary: 24 95% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 24 10% 18%;
+    --secondary-foreground: 35 38% 94%;
+
+    --muted: 24 10% 18%;
+    --muted-foreground: 35 18% 65%;
+
+    --accent: 48 88% 58%;
+    --accent-foreground: 24 12% 12%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 24 10% 20%;
+    --input: 24 10% 20%;
+    --ring: 24 95% 56%;
+
+    --gold: 24 95% 56%;
+    --gold-light: 38 88% 66%;
+    --gold-dark: 18 70% 40%;
+    --rose-gold: 16 45% 60%;
+    --ivory: 24 11% 14%;
+    --pearl: 24 10% 16%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    @apply w-full max-w-full overflow-x-hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    text-rendering: optimizeLegibility;
+    background-image:
+      radial-gradient(circle at top left, rgba(255, 188, 71, 0.18), transparent 28%),
+      radial-gradient(circle at top right, rgba(255, 122, 26, 0.12), transparent 24%),
+      linear-gradient(180deg, rgba(255, 251, 245, 0.95), rgba(255, 247, 235, 0.92));
+  }
+
+  img,
+  video,
+  canvas,
+  svg {
+    @apply max-w-full;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .luxury-gradient {
+    background: linear-gradient(135deg, hsl(var(--gold-dark)) 0%, hsl(var(--gold)) 45%, hsl(var(--gold-light)) 100%);
+  }
+
+  .luxury-gradient-text {
+    background: linear-gradient(135deg, hsl(var(--gold-dark)) 0%, hsl(var(--gold)) 50%, hsl(var(--accent)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-card {
+    @apply border border-border/60 bg-card/85 shadow-[0_18px_40px_-24px_rgba(119,55,18,0.45)] backdrop-blur-md;
+  }
+
+  .trust-badge {
+    @apply flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-secondary-foreground text-sm font-medium;
+  }
+
+  .zaykaa-section {
+    @apply relative overflow-hidden;
+  }
+
+  .zaykaa-panel {
+    @apply rounded-[2rem] border border-border/60 bg-card/90 shadow-[0_24px_60px_-36px_rgba(126,58,22,0.45)];
+  }
+
+  .zaykaa-mesh {
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255, 194, 90, 0.28), transparent 24%),
+      radial-gradient(circle at 85% 15%, rgba(255, 141, 61, 0.18), transparent 20%),
+      radial-gradient(circle at 80% 80%, rgba(164, 94, 47, 0.12), transparent 24%),
+      linear-gradient(135deg, rgba(255, 253, 248, 0.94), rgba(255, 244, 227, 0.92));
+  }
+}
+
+@layer utilities {
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
+  }
+
+  .content-container {
+    @apply container mx-auto px-4 sm:px-5 lg:px-6;
+  }
+}
